@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — iammeek</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --sand: #D7CFC3;
+      --soft-black: #1C1C1C;
+      --stone-gray: #A7A7A2;
+      --deep-olive: #4A5240;
+      --muted-rust: #A6634A;
+      --soft-gold: #C7A76A;
+      --light-sage: #CBDCC5;
+      --white: #FFFFFF;
+      --card-bg: #EAE5DD;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--sand);
+      color: var(--soft-black);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background-color: var(--sand);
+      border-bottom: 1px solid rgba(28, 28, 28, 0.1);
+      padding: 0 2rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--soft-black);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--soft-black);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--deep-olive);
+    }
+
+    .nav-links a.active {
+      color: var(--deep-olive);
+      border-bottom: 1.5px solid var(--deep-olive);
+      padding-bottom: 2px;
+    }
+
+    /* PAGE HEADER */
+
+    .page-header {
+      padding: 8rem 2rem 4rem;
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      font-weight: 600;
+      color: var(--soft-black);
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .page-header p {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: var(--stone-gray);
+      font-weight: 400;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+
+    .header-rule {
+      width: 48px;
+      height: 2px;
+      background-color: var(--soft-gold);
+      margin: 1.5rem auto 0;
+    }
+
+    /* CATEGORY FILTER */
+
+    .filter-bar-wrapper {
+      padding: 0 2rem 3rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.625rem;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--soft-black);
+      background-color: transparent;
+      border: 1px solid rgba(28, 28, 28, 0.22);
+      border-radius: 100px;
+      padding: 0.4rem 1rem;
+      white-space: nowrap;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .filter-pill:hover {
+      background-color: rgba(74, 82, 64, 0.1);
+      border-color: var(--deep-olive);
+      color: var(--deep-olive);
+    }
+
+    .filter-pill.active {
+      background-color: var(--deep-olive);
+      border-color: var(--deep-olive);
+      color: var(--white);
+    }
+
+    /* POST GRID */
+
+    .post-grid-wrapper {
+      padding: 0 2rem 5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .post-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.75rem;
+    }
+
+    @media (max-width: 700px) {
+      .post-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        padding: 0 1.25rem;
+      }
+
+      .nav-links {
+        gap: 1.25rem;
+      }
+
+      .page-header {
+        padding: 7rem 1.25rem 3.5rem;
+        text-align: left;
+      }
+
+      .page-header p {
+        margin: 0;
+      }
+
+      .header-rule {
+        margin-left: 0;
+      }
+
+      .filter-bar-wrapper {
+        padding: 0 1.25rem 2.5rem;
+      }
+
+      .post-grid-wrapper {
+        padding: 0 1.25rem 4rem;
+      }
+
+      footer {
+        padding: 2.5rem 1.25rem !important;
+      }
+    }
+
+    /* POST CARD */
+
+    .post-card {
+      background-color: var(--card-bg);
+      border-radius: 6px;
+      padding: 1.875rem;
+      box-shadow: 0 1px 4px rgba(28, 28, 28, 0.08), 0 0 0 1px rgba(28, 28, 28, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .post-card:hover {
+      box-shadow: 0 4px 16px rgba(28, 28, 28, 0.13), 0 0 0 1px rgba(28, 28, 28, 0.09);
+      transform: translateY(-2px);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .category-badge {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+    }
+
+    .badge-faith {
+      background-color: rgba(199, 167, 106, 0.2);
+      color: #7A5F1A;
+    }
+
+    .badge-culture {
+      background-color: rgba(166, 99, 74, 0.15);
+      color: #7D3D20;
+    }
+
+    .badge-emotional {
+      background-color: rgba(203, 220, 197, 0.5);
+      color: #2F5028;
+    }
+
+    .badge-relationships {
+      background-color: rgba(74, 82, 64, 0.12);
+      color: #2C3320;
+    }
+
+    .badge-purpose {
+      background-color: rgba(167, 167, 162, 0.25);
+      color: #3A3A37;
+    }
+
+    .badge-identity {
+      background-color: rgba(166, 99, 74, 0.1);
+      color: #5D3020;
+    }
+
+    .card-date {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      color: var(--stone-gray);
+      letter-spacing: 0.02em;
+    }
+
+    .post-card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--soft-black);
+      line-height: 1.2;
+      margin-bottom: 0.875rem;
+      letter-spacing: -0.01em;
+    }
+
+    .post-card p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9375rem;
+      color: #4A4A46;
+      line-height: 1.65;
+      flex-grow: 1;
+      margin-bottom: 1.375rem;
+    }
+
+    .read-more {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--deep-olive);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      transition: gap 0.2s ease;
+    }
+
+    .read-more:hover {
+      gap: 0.5rem;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background-color: var(--soft-black);
+      color: var(--stone-gray);
+      padding: 3.5rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.375rem;
+      color: var(--sand);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .footer-tagline {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8125rem;
+      color: var(--stone-gray);
+      letter-spacing: 0.03em;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8125rem;
+      color: var(--stone-gray);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--sand);
+    }
+
+    .footer-copy {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      color: #5A5A56;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="/" class="nav-logo">iammeek</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/blog.html" class="active">Blog</a></li>
+      <li><a href="/about.html">About</a></li>
+      <li><a href="/community.html">Community</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <h1>The Blog</h1>
+    <p>Essays on strength, character, and what it means to be a man worth trusting.</p>
+    <div class="header-rule"></div>
+  </header>
+
+  <!-- CATEGORY FILTER -->
+  <div class="filter-bar-wrapper">
+    <div class="filter-bar" role="navigation" aria-label="Filter posts by category">
+      <a href="#" class="filter-pill active">All</a>
+      <a href="#" class="filter-pill">Identity &amp; Strength</a>
+      <a href="#" class="filter-pill">Emotional Discipline</a>
+      <a href="#" class="filter-pill">Faith &amp; Philosophy</a>
+      <a href="#" class="filter-pill">Relationships &amp; Community</a>
+      <a href="#" class="filter-pill">Purpose &amp; Discipline</a>
+      <a href="#" class="filter-pill">Culture &amp; Critique</a>
+    </div>
+  </div>
+
+  <!-- POST GRID -->
+  <main class="post-grid-wrapper">
+    <div class="post-grid">
+
+      <!-- Card 1 -->
+      <article class="post-card">
+        <div class="card-meta">
+          <span class="category-badge badge-faith">Faith &amp; Philosophy</span>
+          <span class="card-date">May 2026</span>
+        </div>
+        <h2>The Greek Word That Changes Everything</h2>
+        <p>Praus. One word. Two thousand years old. And it might be the most misunderstood concept in the history of masculinity.</p>
+        <a href="#" class="read-more">Read more &rarr;</a>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="post-card">
+        <div class="card-meta">
+          <span class="category-badge badge-culture">Culture &amp; Critique</span>
+          <span class="card-date">May 2026</span>
+        </div>
+        <h2>Why the Alpha Male Concept Is a Cope</h2>
+        <p>The men selling you the alpha lifestyle are the most anxious people in the room. Here&rsquo;s why.</p>
+        <a href="#" class="read-more">Read more &rarr;</a>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="post-card">
+        <div class="card-meta">
+          <span class="category-badge badge-emotional">Emotional Discipline</span>
+          <span class="card-date">May 2026</span>
+        </div>
+        <h2>How to Respond Instead of React</h2>
+        <p>There&rsquo;s a six-second gap between stimulus and response. Most men don&rsquo;t know it exists. The ones who do are dangerous in the best way.</p>
+        <a href="#" class="read-more">Read more &rarr;</a>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="post-card">
+        <div class="card-meta">
+          <span class="category-badge badge-relationships">Relationships &amp; Community</span>
+          <span class="card-date">May 2026</span>
+        </div>
+        <h2>What Real Brotherhood Actually Looks Like</h2>
+        <p>Not a group chat. Not a gym crew. Not a Discord server full of guys posturing. Something rarer.</p>
+        <a href="#" class="read-more">Read more &rarr;</a>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="post-card">
+        <div class="card-meta">
+          <span class="category-badge badge-faith">Faith &amp; Philosophy</span>
+          <span class="card-date">May 2026</span>
+        </div>
+        <h2>Blessed Are the Meek: What Jesus Actually Said About Power</h2>
+        <p>This isn&rsquo;t a verse for the passive. The Beatitudes are a leadership manual.</p>
+        <a href="#" class="read-more">Read more &rarr;</a>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="post-card">
+        <div class="card-meta">
+          <span class="category-badge badge-purpose">Purpose &amp; Discipline</span>
+          <span class="card-date">May 2026</span>
+        </div>
+        <h2>Hustle Culture Is Lying to You</h2>
+        <p>The grind isn&rsquo;t noble. It&rsquo;s a distraction. And it&rsquo;s costing you the things that actually matter.</p>
+        <a href="#" class="read-more">Read more &rarr;</a>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <a href="/" class="footer-logo">iammeek</a>
+      <p class="footer-tagline">Power that doesn&rsquo;t need to prove itself.</p>
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog.html">Blog</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/community.html">Community</a></li>
+      </ul>
+      <p class="footer-copy">&copy; iammeek 2026</p>
+    </div>
+  </footer>
+
+</body>
+</html>

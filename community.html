@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community — iammeek</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --sand: #D7CFC3;
+      --soft-black: #1C1C1C;
+      --stone: #A7A7A2;
+      --olive: #4A5240;
+      --rust: #A6634A;
+      --gold: #C7A76A;
+      --sage: #CBDCC5;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', system-ui, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--sans);
+      background-color: var(--sand);
+      color: var(--soft-black);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Navigation ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background-color: var(--sand);
+      border-bottom: 1px solid rgba(28, 28, 28, 0.1);
+      padding: 0 2rem;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--soft-black);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--stone);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--soft-black);
+    }
+
+    .nav-links a.active {
+      color: var(--olive);
+      font-weight: 500;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background-color: var(--soft-black);
+      color: var(--sand);
+      padding: 140px 2rem 100px;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      line-height: 1.15;
+      color: var(--sand);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: rgba(215, 207, 195, 0.72);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--olive);
+      color: var(--sand);
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.9rem 2.4rem;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s, opacity 0.2s;
+    }
+
+    .btn-primary:hover {
+      background-color: #3a4032;
+    }
+
+    /* ── Section base ── */
+    section {
+      padding: 100px 2rem;
+    }
+
+    .section-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .section-inner.wide {
+      max-width: 960px;
+    }
+
+    .section-label {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-inner h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      color: var(--soft-black);
+    }
+
+    .section-inner p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: #3a3a3a;
+      max-width: 600px;
+    }
+
+    .section-inner p + p {
+      margin-top: 1rem;
+    }
+
+    hr.section-rule {
+      border: none;
+      border-top: 1px solid rgba(28, 28, 28, 0.12);
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* ── What This Is ── */
+    .what-this-is {
+      background-color: var(--sand);
+    }
+
+    /* ── What You Get — Cards ── */
+    .pillars {
+      background-color: #cfc8bb;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5px;
+      margin-top: 3rem;
+      border: 1.5px solid rgba(28, 28, 28, 0.12);
+    }
+
+    .pillar-card {
+      background-color: var(--sand);
+      padding: 2.5rem 2rem;
+    }
+
+    .pillar-number {
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      font-weight: 400;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .pillar-card h3 {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--soft-black);
+      margin-bottom: 0.75rem;
+    }
+
+    .pillar-card p {
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: #5a5a55;
+    }
+
+    /* ── Who This Is For ── */
+    .who-for {
+      background-color: var(--sand);
+    }
+
+    .who-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 620px) {
+      .who-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    .who-col h3 {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(28, 28, 28, 0.15);
+    }
+
+    .who-col.yes h3 {
+      color: var(--olive);
+    }
+
+    .who-col.no h3 {
+      color: var(--stone);
+    }
+
+    .who-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .who-col ul li {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: #3a3a3a;
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .who-col.yes ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--olive);
+      font-weight: 400;
+    }
+
+    .who-col.no ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--stone);
+      font-weight: 400;
+    }
+
+    /* ── Waitlist ── */
+    .waitlist {
+      background-color: var(--sage);
+      text-align: center;
+    }
+
+    .waitlist .section-inner h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    .waitlist p.lead {
+      margin: 0 auto 2.5rem;
+      font-size: 1rem;
+      color: #3a3a3a;
+    }
+
+    .waitlist-form {
+      display: flex;
+      gap: 0;
+      max-width: 440px;
+      margin: 0 auto 1rem;
+    }
+
+    .waitlist-form input[type="email"] {
+      flex: 1;
+      padding: 0.85rem 1.25rem;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      border: 1px solid rgba(28, 28, 28, 0.2);
+      border-right: none;
+      background-color: rgba(255, 255, 255, 0.5);
+      color: var(--soft-black);
+      outline: none;
+      border-radius: 0;
+      -webkit-appearance: none;
+    }
+
+    .waitlist-form input[type="email"]::placeholder {
+      color: var(--stone);
+    }
+
+    .waitlist-form input[type="email"]:focus {
+      background-color: rgba(255, 255, 255, 0.75);
+      border-color: var(--olive);
+    }
+
+    .waitlist-form button {
+      background-color: var(--olive);
+      color: var(--sand);
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: none;
+      padding: 0.85rem 1.75rem;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      border-radius: 0;
+      white-space: nowrap;
+    }
+
+    .waitlist-form button:hover {
+      background-color: #3a4032;
+    }
+
+    .waitlist-note {
+      font-size: 0.8rem;
+      color: var(--stone);
+      margin-top: 1rem;
+    }
+
+    /* ── Pull Quote ── */
+    .pull-quote {
+      background-color: var(--soft-black);
+      padding: 100px 2rem;
+      text-align: center;
+    }
+
+    .pull-quote blockquote {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .pull-quote blockquote p {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.5rem, 3vw, 2.3rem);
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--sand);
+      margin-bottom: 2rem;
+    }
+
+    .pull-quote blockquote cite {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-style: normal;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background-color: var(--soft-black);
+      border-top: 1px solid rgba(215, 207, 195, 0.08);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--sand);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-tagline {
+      font-size: 0.82rem;
+      color: var(--stone);
+      margin-bottom: 1.75rem;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+
+    .footer-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--stone);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--sand);
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(167, 167, 162, 0.5);
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 640px) {
+      nav {
+        padding: 0 1.25rem;
+      }
+
+      .nav-links {
+        gap: 1.25rem;
+      }
+
+      .nav-links a {
+        font-size: 0.78rem;
+      }
+
+      section {
+        padding: 72px 1.25rem;
+      }
+
+      .hero {
+        padding: 120px 1.25rem 80px;
+        min-height: 90vh;
+      }
+
+      .waitlist-form {
+        flex-direction: column;
+      }
+
+      .waitlist-form input[type="email"] {
+        border-right: 1px solid rgba(28, 28, 28, 0.2);
+        border-bottom: none;
+      }
+
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-links {
+        gap: 1.25rem;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="/" class="nav-logo">iammeek</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/community" class="active">Community</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">The Circle — A Private Brotherhood</p>
+      <h1>You weren't made to perform.<br>You were made to become.</h1>
+      <p>Most spaces online reward the loudest version of you. This one is for the real version. A small, private group for men who are done proving themselves and ready to start building something that lasts.</p>
+      <a href="#waitlist" class="btn-primary">Join the Waitlist</a>
+    </div>
+  </section>
+
+  <!-- What This Is -->
+  <section class="what-this-is">
+    <div class="section-inner">
+      <p class="section-label">What this is</p>
+      <h2>A small group.<br>Not an empire.</h2>
+      <p>We're not building a massive Discord server with 50,000 members and a merch store. We're not building a funnel. The Circle is a small, intentional group of men who are serious about practicing meekness — not as a philosophy to post about, but as a way of life to actually live.</p>
+      <p>That means accountability. It means being honest when you're struggling. It means being challenged by people who respect you enough not to let you coast. It's unglamorous work. It's also the only kind that actually changes you.</p>
+      <p>We're keeping it small on purpose. Real brotherhood doesn't scale.</p>
+    </div>
+  </section>
+
+  <hr class="section-rule" />
+
+  <!-- What You Get -->
+  <section class="pillars">
+    <div class="section-inner wide">
+      <p class="section-label">What you get</p>
+      <h2>Four things. That's it.</h2>
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-number">01</div>
+          <h3>Accountability</h3>
+          <p>Real check-ins with real people who will tell you the truth. Not cheerleaders. Not yes-men. People invested enough to push back when you need it.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-number">02</div>
+          <h3>Content</h3>
+          <p>Weekly essays, prompts, and challenges built around the blog's core pillars — early access for members, plus material that never gets published publicly.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-number">03</div>
+          <h3>Brotherhood</h3>
+          <p>Conversations that don't require you to perform or prove anything. A room where you can exhale. That kind of space is rarer than it should be.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-number">04</div>
+          <h3>Growth</h3>
+          <p>Slow. Unglamorous. Compounding. The kind that doesn't look impressive on a highlight reel but shows up in how you treat people five years from now.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-rule" />
+
+  <!-- Who This Is For -->
+  <section class="who-for">
+    <div class="section-inner wide">
+      <p class="section-label">Who this is for</p>
+      <h2>Honest about the fit.</h2>
+      <div class="who-grid">
+        <div class="who-col yes">
+          <h3>This is for you if...</h3>
+          <ul>
+            <li>You're tired of the performance and want something real</li>
+            <li>You want to grow without all the noise</li>
+            <li>You're willing to be honest — about where you are, what you've done, what you're struggling with</li>
+            <li>You think real strength is quiet</li>
+            <li>You're okay with being challenged by people who actually care</li>
+            <li>You're in it for the long game, not the quick win</li>
+          </ul>
+        </div>
+        <div class="who-col no">
+          <h3>This isn't for you if...</h3>
+          <ul>
+            <li>You're looking for validation and agreement</li>
+            <li>You want hacks, shortcuts, or instant results</li>
+            <li>You're building an audience and need content to post</li>
+            <li>You're not ready to be challenged</li>
+            <li>You want to debate philosophy more than practice it</li>
+            <li>You'd rather look strong than become it</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Waitlist -->
+  <section class="waitlist" id="waitlist">
+    <div class="section-inner">
+      <p class="section-label">Get on the list</p>
+      <h2>Ready?</h2>
+      <p class="lead">We're building slowly on purpose. Add your name and we'll reach out when the time is right. No rush. No pressure. Just a conversation when we're ready.</p>
+      <form class="waitlist-form" action="mailto:dvs.dnl@gmail.com" method="GET" enctype="text/plain">
+        <input type="email" name="email" placeholder="Your email address" required />
+        <button type="submit">Join</button>
+      </form>
+      <p class="waitlist-note">No spam. No pitch. Just a conversation when we're ready.</p>
+    </div>
+  </section>
+
+  <!-- Pull Quote -->
+  <section class="pull-quote">
+    <blockquote>
+      <p>"Real strength isn't proven by who you dominate. It's proven by what you don't have to prove."</p>
+      <cite>— iammeek</cite>
+    </blockquote>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">iammeek</div>
+    <p class="footer-tagline">Power that doesn't need to prove itself.</p>
+    <ul class="footer-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/community">Community</a></li>
+    </ul>
+    <p class="footer-copy">&copy; iammeek 2026</p>
+  </footer>
+
+</body>
+</html>

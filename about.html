@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — iammeek</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --sand: #D7CFC3;
+      --soft-black: #1C1C1C;
+      --stone-gray: #A7A7A2;
+      --deep-olive: #4A5240;
+      --muted-rust: #A6634A;
+      --soft-gold: #C7A76A;
+      --light-sage: #CBDCC5;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', system-ui, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--sand);
+      color: var(--soft-black);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background-color: var(--sand);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.6rem;
+      color: var(--soft-black);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--soft-black);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--deep-olive);
+    }
+
+    .nav-links a.active {
+      color: var(--deep-olive);
+    }
+
+    /* ── MAIN ── */
+    main {
+      padding-top: 6rem;
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      padding: 6rem 2.5rem 5rem;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .page-header .eyebrow {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted-rust);
+      margin-bottom: 1.5rem;
+    }
+
+    .page-header h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--soft-black);
+      letter-spacing: -0.01em;
+    }
+
+    .page-header .subhead {
+      margin-top: 1.75rem;
+      font-size: 1.125rem;
+      color: var(--stone-gray);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 4.5rem 2.5rem;
+    }
+
+    section + section {
+      border-top: 1px solid rgba(28, 28, 28, 0.1);
+    }
+
+    .section-label {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--stone-gray);
+      margin-bottom: 2rem;
+    }
+
+    section h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--soft-black);
+      margin-bottom: 1.5rem;
+    }
+
+    section p {
+      color: var(--soft-black);
+      font-size: 1.0625rem;
+      line-height: 1.8;
+      max-width: 640px;
+    }
+
+    section p + p {
+      margin-top: 1.25rem;
+    }
+
+    /* ── PRAUS / WARHORSE SECTION ── */
+    .praus-pull {
+      display: block;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+      color: var(--muted-rust);
+      line-height: 1.35;
+      margin: 2.5rem 0;
+      padding-left: 1.5rem;
+      border-left: 3px solid var(--muted-rust);
+    }
+
+    /* ── WHAT WE BELIEVE ── */
+    .belief-list {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .belief-item {
+      padding: 2rem 0;
+      border-top: 1px solid rgba(28, 28, 28, 0.1);
+    }
+
+    .belief-item:last-child {
+      border-bottom: 1px solid rgba(28, 28, 28, 0.1);
+    }
+
+    .belief-number {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--stone-gray);
+      margin-bottom: 0.5rem;
+    }
+
+    .belief-statement {
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+      font-weight: 600;
+      color: var(--soft-black);
+      line-height: 1.25;
+    }
+
+    /* ── DANIEL SECTION ── */
+    .daniel-section {
+      background-color: var(--light-sage);
+      max-width: 100%;
+      padding: 0;
+    }
+
+    .daniel-section .inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 4.5rem 2.5rem;
+    }
+
+    .daniel-section + section {
+      border-top: none;
+    }
+
+    /* ── CTA STRIP ── */
+    .cta-strip {
+      background-color: var(--deep-olive);
+      max-width: 100%;
+      padding: 0;
+      border-top: none;
+    }
+
+    .cta-strip .inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 5rem 2.5rem;
+      text-align: center;
+    }
+
+    .cta-strip h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      color: var(--sand);
+      margin-bottom: 0.75rem;
+      max-width: none;
+    }
+
+    .cta-strip p {
+      color: rgba(215, 207, 195, 0.75);
+      font-size: 1rem;
+      margin-bottom: 2.5rem;
+      max-width: none;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: var(--sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.9rem 2rem;
+      border-radius: 2px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--sand);
+      color: var(--deep-olive);
+    }
+
+    .btn-primary:hover {
+      background-color: #ece7df;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--sand);
+      border: 1px solid rgba(215, 207, 195, 0.5);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--sand);
+      background-color: rgba(215, 207, 195, 0.08);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background-color: var(--soft-black);
+      padding: 3rem 2.5rem;
+    }
+
+    .footer-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--sand);
+      text-decoration: none;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--stone-gray);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--sand);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-tagline {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--stone-gray);
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: rgba(167, 167, 162, 0.6);
+    }
+
+    /* ── GOLD ORNAMENT ── */
+    .ornament {
+      display: block;
+      font-family: var(--serif);
+      font-size: 0.85rem;
+      color: var(--soft-gold);
+      letter-spacing: 0.2em;
+      margin-top: 3rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav {
+        padding: 1rem 1.25rem;
+      }
+
+      .nav-links {
+        gap: 1.25rem;
+      }
+
+      .nav-links a {
+        font-size: 0.75rem;
+      }
+
+      .page-header,
+      section,
+      .daniel-section .inner,
+      .cta-strip .inner {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+
+      .footer-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-links {
+        gap: 1.25rem;
+        flex-wrap: wrap;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+        max-width: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="/" class="nav-logo">iammeek</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/about" class="active">About</a></li>
+      <li><a href="/community">Community</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+      <span class="eyebrow">About this place</span>
+      <h1>This isn't what<br />you've been sold.</h1>
+      <p class="subhead">Everything you've heard about what it means to be a man tells you to perform. We're here to say something different.</p>
+    </header>
+
+    <!-- SECTION: WHAT MEEKNESS ACTUALLY MEANS -->
+    <section>
+      <span class="section-label">The word they got wrong</span>
+      <h2>Meekness isn't weakness. It never was.</h2>
+
+      <p>The Greek word is <em>praus</em>. It's translated "meek" in most Bibles, which is why most people assume it means passive or soft. It doesn't. Praus describes power that has been brought under control — not suppressed, not surrendered, but directed. The strength is still there. What's different is who's in charge of it.</p>
+
+      <blockquote class="praus-pull">
+        Not passive. Not aggressive. Disciplined.
+      </blockquote>
+
+      <p>That's what meekness actually means. And it has nothing to do with being passive, soft, or a pushover. It means your strength is real enough that you don't have to prove it constantly. You don't need to dominate every room you walk into. You don't need to perform.</p>
+
+      <p>Culture tells men that strength looks like aggression. That dominance is the goal. That if you're not asserting yourself, you're losing. This has produced a generation of men who are exhausted from pretending — louder, harder, more callous than they actually want to be — because that's what the scoreboard rewards.</p>
+
+      <p>We're not buying it.</p>
+    </section>
+
+    <!-- SECTION: WHY THIS SITE EXISTS -->
+    <section>
+      <span class="section-label">Why we're here</span>
+      <h2>There's another answer.</h2>
+
+      <p>The manosphere saw a real problem: men adrift, lacking direction, hungry for something to believe in. And it offered an answer. We're not here to pretend that answer doesn't exist or to spend our time attacking it. It wouldn't be honest, and it wouldn't be useful.</p>
+
+      <p>We're here to offer something better. Not by being louder — by being more honest. Not by promising power — by actually building it, the kind that holds up when no one's watching.</p>
+
+      <p>This site exists for the young man who feels the pressure and knows something is off about it. Who suspects that performing strength and actually having it are two very different things. Who wants depth, not just swagger. Who's willing to sit with hard questions instead of reaching for easy posturing.</p>
+
+      <p>If that's you — you're in the right place.</p>
+
+      <span class="ornament">&#10022; &#10022; &#10022;</span>
+    </section>
+
+    <!-- SECTION: WHO'S BEHIND IT -->
+    <section class="daniel-section">
+      <div class="inner">
+        <span class="section-label">The person behind the page</span>
+        <h2>I built this because I needed it first.</h2>
+
+        <p>I'm Daniel. I'm not writing to you from a position of having figured it all out. I'm writing from somewhere in the middle of it — where the old answers stopped working and I had to go looking for something more honest.</p>
+
+        <p>I came across the concept of <em>praus</em> and it changed the way I thought about strength. Not a performance. Not a rank. A quality. Something you could actually grow into. I started building this site because I couldn't find that idea treated seriously anywhere online — at least not in a way meant for young men in the actual mess of their lives.</p>
+
+        <p>So here it is. A place for that conversation. More to come as I keep building it out — I'll share more about my story here when the time is right.</p>
+      </div>
+    </section>
+
+    <!-- SECTION: WHAT WE BELIEVE -->
+    <section>
+      <span class="section-label">What we stand on</span>
+      <h2>A few things we actually believe.</h2>
+
+      <div class="belief-list">
+        <div class="belief-item">
+          <div class="belief-number">01</div>
+          <div class="belief-statement">Real strength doesn't need an audience.</div>
+        </div>
+        <div class="belief-item">
+          <div class="belief-number">02</div>
+          <div class="belief-statement">Gentleness is mastery, not its absence.</div>
+        </div>
+        <div class="belief-item">
+          <div class="belief-number">03</div>
+          <div class="belief-statement">You don't have to prove anything to anyone.</div>
+        </div>
+        <div class="belief-item">
+          <div class="belief-number">04</div>
+          <div class="belief-statement">The world needs softer hands and stronger hearts.</div>
+        </div>
+        <div class="belief-item">
+          <div class="belief-number">05</div>
+          <div class="belief-statement">Power that doesn't need to prove itself is the only kind worth having.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CTA STRIP -->
+  <div class="cta-strip">
+    <div class="inner">
+      <h2>Ready to go deeper?</h2>
+      <p>This is a place to think, not just to consume. Come as you are.</p>
+      <div class="cta-buttons">
+        <a href="/blog" class="btn btn-primary">Read the Blog</a>
+        <a href="/community" class="btn btn-secondary">Join the Community</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <a href="/" class="footer-logo">iammeek</a>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/community">Community</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-tagline">Power that doesn't need to prove itself.</span>
+        <span class="footer-copy">&copy; iammeek 2026</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
