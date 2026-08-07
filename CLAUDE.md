@@ -49,3 +49,9 @@ iammeek/
 
 - Confirm the current GitHub target repo in `homelessness-tools-auto-push` SKILL.md (was `lambsnotlions`).
 - Brand assets in `brand/lambsnotlions-brand.md` reflect the original name — update if rebranding completes.
+
+---
+
+## ClickUp policy (cross-project rule, 2026-05-26)
+
+**ClickUp is Padmission-only.** Do not create, update, comment on, or otherwise write to ClickUp tasks, documents, or pages from work in this project. Reads are fine. Track iammeek work in [`TASKS.md`](./TASKS.md) and `iammeek_project_brief.md` — never in ClickUp. If Daniel asks casually to "log this" or "file a task," default to TASKS.md and confirm before doing anything else.

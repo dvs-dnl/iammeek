@@ -10,9 +10,8 @@ Each entry: `| Date | Title | Slug | Category | Tags | Status |`
 
 | Date | Title | Slug | Category | Tags | Status |
 |---|---|---|---|---|---|
-| — | — | — | — | — | — |
-
-*(Archive is empty — this is the first post. Begin building from here.)*
+| 2026-05-21 | Patience Is the Power: How to Control Your Emotions Before They Control You | why-not-reacting-is-the-strongest-move | Inner Strength | meekness, emotional-self-control, self-mastery, strength, praus | draft |
+| 2026-05-28 | Quiet Confidence: Why the Loudest Man in the Room Is Usually the Most Insecure | quiet-confidence-men | Identity & Strength | meekness, quiet-confidence, masculinity, identity, self-mastery, alpha-myth | draft |
 
 ## Internal Linking Bank
 When writing new posts, pull internal links from this table.
@@ -20,7 +19,8 @@ Update the "Anchor Text Ideas" column after each post is published.
 
 | Slug | Topic Summary | Anchor Text Ideas |
 |---|---|---|
-| *(none yet)* | *(first post — no internal links available)* | — |
+| why-not-reacting-is-the-strongest-move | Why choosing not to react is the hardest and strongest thing a man can do — response flexibility, praus, self-mastery | "why not reacting is strength", "emotional self-control", "the hardest flex" |
+| quiet-confidence-men | Why quiet confidence in men is built from real identity work, not suppression — vs. loud insecurity and performance culture | "quiet confidence", "the loudest man in the room", "nothing to prove" |
 
 ## Topic Ideas Bank
 A running list of post ideas to draw from. Remove a topic once it's been used.
@@ -29,12 +29,12 @@ A running list of post ideas to draw from. Remove a topic once it's been used.
 - The Greek word "praus" and why it changes everything
 - Why the alpha male concept is a cope
 - What praus actually means — and why it changes everything
-- Quiet confidence vs. loud insecurity
+- Quiet confidence vs. loud insecurity (used)
 - You don't have to prove anything to anyone
 - The difference between discipline and punishment
 
 ### Emotional Discipline
-- How to respond instead of react (the 6-second rule)
+- How to respond instead of react (the 6-second rule) (used)
 - What your anger is actually telling you
 - Why Stoicism and Christianity agree on self-control
 - The power of silence in conflict
